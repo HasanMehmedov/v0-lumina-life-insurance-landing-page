@@ -4,51 +4,51 @@
 
 /* Lumina Life Insurance - Design System */
 :root {
-  /* Primary Brand Colors */
-  --background: #FAFCFF;
-  --foreground: #0D1B2A;
+  /* Primary Brand Colors - using oklch for opacity support */
+  --background: oklch(0.99 0.005 250);
+  --foreground: oklch(0.2 0.03 250);
   
   /* Card & Surface */
-  --card: #FFFFFF;
-  --card-foreground: #0D1B2A;
-  --popover: #FFFFFF;
-  --popover-foreground: #0D1B2A;
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.03 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.03 250);
   
   /* Brand Primary - Deep Navy */
-  --primary: #0D1B2A;
-  --primary-foreground: #FAFCFF;
+  --primary: oklch(0.2 0.03 250);
+  --primary-foreground: oklch(0.99 0.005 250);
   
   /* Secondary - Soft Gray */
-  --secondary: #F1F5F9;
-  --secondary-foreground: #0D1B2A;
+  --secondary: oklch(0.96 0.01 250);
+  --secondary-foreground: oklch(0.2 0.03 250);
   
   /* Muted */
-  --muted: #F1F5F9;
-  --muted-foreground: #64748B;
+  --muted: oklch(0.96 0.01 250);
+  --muted-foreground: oklch(0.55 0.02 250);
   
   /* Accent - Warm Gold */
-  --accent: #D4AF37;
-  --accent-foreground: #0D1B2A;
+  --accent: oklch(0.78 0.14 85);
+  --accent-foreground: oklch(0.2 0.03 250);
   
   /* Success - Teal */
-  --success: #2DD4BF;
-  --success-foreground: #0D1B2A;
+  --success: oklch(0.8 0.13 175);
+  --success-foreground: oklch(0.2 0.03 250);
   
   /* Destructive */
-  --destructive: #EF4444;
-  --destructive-foreground: #FFFFFF;
+  --destructive: oklch(0.63 0.24 25);
+  --destructive-foreground: oklch(1 0 0);
   
   /* Border & Input */
-  --border: #E2E8F0;
-  --input: #E2E8F0;
-  --ring: #0D1B2A;
+  --border: oklch(0.92 0.01 250);
+  --input: oklch(0.92 0.01 250);
+  --ring: oklch(0.2 0.03 250);
   
   /* Chart colors */
-  --chart-1: #0D1B2A;
-  --chart-2: #D4AF37;
-  --chart-3: #2DD4BF;
-  --chart-4: #64748B;
-  --chart-5: #F1F5F9;
+  --chart-1: oklch(0.2 0.03 250);
+  --chart-2: oklch(0.78 0.14 85);
+  --chart-3: oklch(0.8 0.13 175);
+  --chart-4: oklch(0.55 0.02 250);
+  --chart-5: oklch(0.96 0.01 250);
   
   --radius: 0.75rem;
 }
