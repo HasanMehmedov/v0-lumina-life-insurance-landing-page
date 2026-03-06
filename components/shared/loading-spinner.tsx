@@ -7,26 +7,36 @@ import { HERO_CONTENT } from "@/lib/constants";
 interface LoadingSpinnerProps {
   text?: string;
   className?: string;
+  variant?: "default" | "light";
 }
 
 export function LoadingSpinner({
   text = HERO_CONTENT.loadingText,
   className,
+  variant = "default",
 }: LoadingSpinnerProps) {
+  const isLight = variant === "light";
+  
   return (
     <div className={cn("flex flex-col items-center justify-center gap-4", className)}>
       {/* Animated Spinner */}
       <div className="relative h-16 w-16">
         {/* Outer ring */}
         <motion.div
-          className="absolute inset-0 rounded-full border-4 border-muted"
+          className={cn(
+            "absolute inset-0 rounded-full border-4",
+            isLight ? "border-white/20" : "border-muted"
+          )}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
         />
         
         {/* Spinning arc */}
         <motion.div
-          className="absolute inset-0 rounded-full border-4 border-transparent border-t-accent"
+          className={cn(
+            "absolute inset-0 rounded-full border-4 border-transparent",
+            isLight ? "border-t-accent" : "border-t-accent"
+          )}
           animate={{ rotate: 360 }}
           transition={{
             duration: 1,
@@ -37,7 +47,10 @@ export function LoadingSpinner({
         
         {/* Inner pulse */}
         <motion.div
-          className="absolute inset-3 rounded-full bg-accent/20"
+          className={cn(
+            "absolute inset-3 rounded-full",
+            isLight ? "bg-white/10" : "bg-accent/20"
+          )}
           animate={{
             scale: [1, 1.1, 1],
             opacity: [0.5, 0.8, 0.5],
@@ -65,7 +78,10 @@ export function LoadingSpinner({
       
       {/* Loading text */}
       <motion.p
-        className="text-sm text-muted-foreground"
+        className={cn(
+          "text-sm",
+          isLight ? "text-white/80" : "text-muted-foreground"
+        )}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2 }}

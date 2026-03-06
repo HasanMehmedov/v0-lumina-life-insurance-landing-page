@@ -71,7 +71,7 @@ export const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                 exit={{ opacity: 0 }}
                 className="flex flex-col items-center justify-center min-h-[400px]"
               >
-                <LoadingSpinner className="text-primary-foreground [&_*]:text-primary-foreground [&_.bg-accent]:bg-accent [&_.border-t-accent]:border-t-accent [&_.bg-accent\\/20]:bg-accent/20" />
+                <LoadingSpinner variant="light" />
               </motion.div>
             ) : (
               <motion.div
