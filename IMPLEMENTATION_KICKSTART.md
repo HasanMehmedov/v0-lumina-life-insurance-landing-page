@@ -1,28 +1,35 @@
 # Lumina Life Insurance Landing Page - Implementation Kickstart
 
+> **Last Updated:** March 6, 2026  
+> **Status:** Ready for Implementation
+
+---
+
 ## Project Overview
+
 Frontend-only prototype for a life insurance landing page with a modern, conversion-focused design. The page simulates AI-powered quote generation with interactive pricing calculation and email lead capture.
 
-**Primary Goal:** Capture user email addresses after providing quote estimates based on coverage selection.
+**Primary Goal:** Capture user email addresses via "Save Quote" form after providing dynamic quote estimates based on coverage selection.
+
+**Scope:** Strictly front-end prototype. No backend logic. All data simulation happens client-side.
 
 ---
 
 ## Technology Stack
 
-### Core Framework
-- **Next.js 16** (App Router)
-- **React 19.2**
-- **TypeScript**
-- **Tailwind CSS** (with semantic design tokens)
+| Layer | Technology | Purpose |
+|-------|------------|---------|
+| Framework | Next.js 16 (App Router) | Core framework |
+| UI | React 19.2 + TypeScript | Component architecture |
+| Styling | Tailwind CSS | Utility-first styling with semantic tokens |
+| Animation | Framer Motion (latest) | Count-up tickers, transitions, loading states |
+| Icons | Lucide React | Consistent iconography |
+| Components | shadcn/ui | Base UI components |
 
-### Libraries
-- **Framer Motion** (latest) - Animations, count-up tickers, transitions, loading states
-- **Lucide React** - Icons throughout
-- **SWR** - Optional: Client-side data fetching patterns (not needed for MVP, but available)
-
-### Custom Components
-- **CSS Snap Carousel** - Custom testimonials carousel (no external carousel library)
-- **Loading State Animation** - 2-second simulated "AI analysis" on ZIP submit
+### Custom Implementations (No External Libraries)
+- **CSS Snap Carousel** - Testimonials carousel using native scroll-snap
+- **Animated Counter** - Framer Motion-based number ticker
+- **Loading State** - 2-second simulated "AI analysis" animation
 
 ---
 
@@ -65,27 +72,68 @@ app/page.tsx (Main entry point)
 5. **Email Capture** → Simple form input before submit
 
 ### Pricing Calculation Logic
-```
-Base Price: $20
-Formula: $20 + ($10 × (coverage_amount / 100000))
 
-Examples:
-- $100k coverage: $20 + ($10 × 1) = $30/mo
-- $250k coverage: $20 + ($10 × 2.5) = $45/mo
-- $500k coverage: $20 + ($10 × 5) = $70/mo
-- $1M coverage: $20 + ($10 × 10) = $120/mo
+```typescript
+// lib/pricing.ts
+export const PRICING_CONFIG = {
+  BASE_PRICE: 20,        // $20 base monthly premium
+  PER_100K: 10,          // $10 per $100k of coverage
+  MIN_COVERAGE: 100000,  // $100k minimum
+  MAX_COVERAGE: 1000000, // $1M maximum
+  STEP: 100000,          // $100k increments
+};
+
+export const calculateMonthlyPremium = (coverage: number): number => {
+  const units = coverage / 100000;
+  return PRICING_CONFIG.BASE_PRICE + (units * PRICING_CONFIG.PER_100K);
+};
 ```
+
+**Pricing Examples:**
+| Coverage | Calculation | Monthly Premium |
+|----------|-------------|-----------------|
+| $100k | $20 + ($10 × 1) | **$30/mo** |
+| $250k | $20 + ($10 × 2.5) | **$45/mo** |
+| $500k | $20 + ($10 × 5) | **$70/mo** |
+| $750k | $20 + ($10 × 7.5) | **$95/mo** |
+| $1M | $20 + ($10 × 10) | **$120/mo** |
 
 ### User Flow
-1. User lands on hero section
-2. Enters ZIP code in hero CTA input
-3. Submits → 2-second loading animation (simulated AI analysis)
-4. Page scrolls to Dynamic Pricing section automatically
-5. Pricing displays with animated count-up (monthly premium, annual savings simulation)
-6. User adjusts coverage slider to see price updates in real-time
-7. User scrolls through How It Works, Success Stories, Testimonials, FAQ
-8. Email Capture section at bottom: "Save Your Quote" email form
-9. Optional: Sticky header CTA appears after hero scrolls off-screen as reminder
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│  1. HERO SECTION                                                │
+│     └─► User enters ZIP code                                    │
+│         └─► Clicks "Get My Quote"                               │
+├─────────────────────────────────────────────────────────────────┤
+│  2. LOADING STATE (2 seconds)                                   │
+│     └─► Framer Motion loading animation                         │
+│     └─► Text: "AI analyzing your area..."                       │
+├─────────────────────────────────────────────────────────────────┤
+│  3. AUTO-SCROLL TO PRICING SECTION                              │
+│     └─► Smooth scroll triggered after loading completes         │
+│     └─► Pricing section becomes visible                         │
+├─────────────────────────────────────────────────────────────────┤
+│  4. DYNAMIC PRICING DISPLAY                                     │
+│     └─► Animated count-up shows initial quote ($30/mo default)  │
+│     └─► Coverage slider: $100k - $1M                            │
+│     └─► Price updates in real-time as slider moves              │
+├─────────────────────────────────────────────────────────────────┤
+│  5. CONTENT SECTIONS (scrolling continues)                      │
+│     └─► How It Works (Bento Grid)                               │
+│     └─► Success Stories (Leo Chen + 2 others)                   │
+│     └─► Testimonials (CSS Snap Carousel)                        │
+│     └─► FAQ (Accordion)                                         │
+├─────────────────────────────────────────────────────────────────┤
+│  6. EMAIL CAPTURE ("Save Your Quote")                           │
+│     └─► Email input + Submit button                             │
+│     └─► Success state: "Quote saved! Check your inbox."         │
+├─────────────────────────────────────────────────────────────────┤
+│  STICKY HEADER (appears when hero scrolls off-screen)           │
+│     └─► Logo + "Get Started" CTA button                         │
+│     └─► Fixed position on mobile                                │
+└─────────────────────────────────────────────────────────────────┘
+```
 
 ---
 
@@ -117,38 +165,58 @@ Examples:
 
 ## Implementation Phases
 
-### Phase 1: Foundation & Hero Section
-- [ ] Set up Tailwind design tokens in `tailwind.config.ts` and `globals.css`
-- [ ] Create base layout with responsive grid
-- [ ] Build Hero Section component with ZIP code input field
-- [ ] Add Framer Motion setup and test basic animations
-- [ ] Create StickyHeader component (visibility controlled by scroll detection)
-- [ ] Build Footer component with compliance text
+### Phase 1: Foundation (Est. files: 5)
+**Goal:** Set up design system, fonts, and reusable animation utilities.
 
-### Phase 2: Pricing & Quote Logic
-- [ ] Create `PriceDisplay` component with count-up animation (Framer Motion)
-- [ ] Build `PricingCalculator` component (ZIP input + loading state)
-- [ ] Implement loading animation (2-second, simulated AI analysis)
-- [ ] Create `DynamicPricingDisplay` section with coverage slider
-- [ ] Implement scroll-to-pricing on ZIP submit (smooth scroll)
-- [ ] Connect slider updates to real-time pricing calculation
+| Task | File | Notes |
+|------|------|-------|
+| Update design tokens | `globals.css` | Colors, spacing, carousel styles |
+| Add fonts | `layout.tsx` | Inter (body), Space Grotesk (numbers) |
+| Create pricing logic | `lib/pricing.ts` | calculateMonthlyPremium function |
+| Create content constants | `lib/constants.ts` | All testimonials, FAQ, stories |
+| Create animation variants | `lib/animations.ts` | Reusable Framer Motion presets |
 
-### Phase 3: Content Sections
-- [ ] Build `HowItWorks` section (bento grid + Lucide icons)
-- [ ] Create `SuccessStories` section with Leo Chen persona cards
-- [ ] Build claim story cards (3 realistic examples)
-- [ ] Create `Testimonials` section with custom CSS snap-carousel
-- [ ] Build individual `TestimonialCard` components
-- [ ] Add FAQ section with shadcn/ui Accordion
+---
 
-### Phase 4: Lead Capture & Polish
-- [ ] Build `EmailCapture` form section
-- [ ] Create form validation (email format check)
-- [ ] Add success/error states for form submission (UI only, no backend)
-- [ ] Implement sticky header scroll detection and show/hide logic
-- [ ] Add micro-interactions (hover states, transitions)
-- [ ] Responsive refinement: test mobile stacking, fixed header CTA behavior
-- [ ] Performance optimization: lazy load images, optimize animations
+### Phase 2: Core Components (Est. files: 4)
+**Goal:** Build shared components used across multiple sections.
+
+| Task | File | Notes |
+|------|------|-------|
+| Animated counter | `components/shared/animated-counter.tsx` | Framer Motion useSpring |
+| Loading spinner | `components/shared/loading-spinner.tsx` | 2-second AI analysis animation |
+| Email capture form | `components/shared/email-capture-form.tsx` | Input + button + success state |
+| Scroll visibility hook | `hooks/use-scroll-visibility.ts` | IntersectionObserver for sticky header |
+
+---
+
+### Phase 3: Landing Sections (Est. files: 9)
+**Goal:** Build all page sections as modular components.
+
+| Order | File | Dependencies |
+|-------|------|--------------|
+| 1 | `hero-section.tsx` | loading-spinner |
+| 2 | `sticky-header.tsx` | use-scroll-visibility |
+| 3 | `pricing-section.tsx` | animated-counter, email-capture-form, shadcn/slider |
+| 4 | `trust-marquee.tsx` | None (CSS animation) |
+| 5 | `how-it-works.tsx` | Lucide icons |
+| 6 | `success-stories.tsx` | constants.ts |
+| 7 | `testimonials-carousel.tsx` | constants.ts, CSS snap-scroll |
+| 8 | `faq-section.tsx` | shadcn/accordion, constants.ts |
+| 9 | `footer.tsx` | None |
+
+---
+
+### Phase 4: Assembly & Polish (Est. files: 1)
+**Goal:** Compose page, add micro-interactions, verify responsive behavior.
+
+| Task | File | Notes |
+|------|------|-------|
+| Compose all sections | `app/page.tsx` | Import and arrange all sections |
+| Add scroll-to-pricing | `hero-section.tsx` | scrollIntoView after loading |
+| Verify mobile stacking | All sections | Grid → 1 column on mobile |
+| Sticky header behavior | `sticky-header.tsx` | Fixed on mobile, appears after hero |
+| Final animation polish | All components | Stagger reveals, hover states |
 
 ---
 
@@ -156,44 +224,65 @@ Examples:
 
 ```
 app/
-├── page.tsx (Main page, orchestrates all sections)
-├── layout.tsx (Root layout with metadata, fonts)
-└── globals.css (Design tokens, custom styles)
+├── page.tsx                      # Main page - composes all sections
+├── layout.tsx                    # Root layout (fonts: Inter, Space Grotesk)
+└── globals.css                   # Design tokens, custom carousel styles
 
 components/
-├── sections/
-│   ├── HeroSection.tsx
-│   ├── PricingCalculator.tsx
-│   ├── DynamicPricingDisplay.tsx
-│   ├── HowItWorks.tsx
-│   ├── SuccessStories.tsx
-│   ├── Testimonials.tsx
-│   ├── FAQ.tsx
-│   └── EmailCapture.tsx
-├── ui/ (shadcn/ui components)
-│   ├── card.tsx
-│   ├── button.tsx
-│   ├── input.tsx
-│   ├── accordion.tsx
-│   └── ... (others as needed)
-├── shared/
-│   ├── StickyHeader.tsx
-│   ├── Footer.tsx
-│   ├── PriceDisplay.tsx
-│   ├── SectionTitle.tsx
-│   ├── TestimonialCard.tsx
-│   ├── SuccessStoryCard.tsx
-│   └── FormField.tsx
-└── animations/
-    └── LoadingState.tsx (Reusable loading animation component)
+├── landing/                      # Page-specific section components
+│   ├── hero-section.tsx          # Hero with ZIP input + CTA
+│   ├── sticky-header.tsx         # Scroll-triggered header
+│   ├── trust-marquee.tsx         # Partner logos infinite scroll
+│   ├── how-it-works.tsx          # 3-step bento grid
+│   ├── pricing-section.tsx       # Dynamic pricing + slider + email capture
+│   ├── success-stories.tsx       # 3 claim story cards
+│   ├── testimonials-carousel.tsx # CSS snap-scroll carousel
+│   ├── faq-section.tsx           # Accordion FAQ
+│   └── footer.tsx                # Links + Global Re compliance
+│
+├── shared/                       # Reusable across sections
+│   ├── animated-counter.tsx      # Framer Motion count-up ticker
+│   ├── loading-spinner.tsx       # 2-second AI analysis animation
+│   ├── section-wrapper.tsx       # Consistent section padding/spacing
+│   └── email-capture-form.tsx    # Reusable email input + submit
+│
+└── ui/                           # shadcn/ui (pre-installed)
+    ├── button.tsx
+    ├── card.tsx
+    ├── input.tsx
+    ├── slider.tsx
+    ├── accordion.tsx
+    └── ...
 
 lib/
-├── utils.ts (Tailwind cn utility, helpers)
-├── constants.ts (Pricing constants, content strings)
-└── animations.ts (Framer Motion variants, preset animations)
+├── utils.ts                      # cn() utility (pre-installed)
+├── pricing.ts                    # Pricing calculation logic
+├── constants.ts                  # All content strings, testimonials, FAQ items
+└── animations.ts                 # Framer Motion variants (fadeIn, slideUp, etc.)
 
-public/
-└── images/ (Placeholder images for people, testimonials)
+hooks/
+└── use-scroll-visibility.ts      # Custom hook for sticky header visibility
+```
+
+### Component Dependency Graph
+
+```
+page.tsx
+├── sticky-header.tsx
+│   └── use-scroll-visibility.ts
+├── hero-section.tsx
+│   └── loading-spinner.tsx
+├── trust-marquee.tsx
+├── pricing-section.tsx
+│   ├── animated-counter.tsx
+│   ├── slider (shadcn)
+│   └── email-capture-form.tsx
+├── how-it-works.tsx
+├── success-stories.tsx
+├── testimonials-carousel.tsx
+├── faq-section.tsx
+│   └── accordion (shadcn)
+└── footer.tsx
 ```
 
 ---
@@ -253,10 +342,19 @@ public/
 - **Base text:** "Your Estimated Monthly Premium"
 - **Annual savings simulation:** "Save ~$X/year vs. traditional policies"
 
-### Success Stories (Leo Chen Persona)
-1. **Story 1:** Leo Chen, $500k coverage → Claim approved within 48 hours
-2. **Story 2:** Family scenario → Quick payout enabled college fund
-3. **Story 3:** Business owner → Protected family during unexpected illness
+### Success Stories (3 Claim Stories)
+
+| # | Name | Coverage | Story | Outcome |
+|---|------|----------|-------|---------|
+| 1 | **Leo Chen** | $500,000 | "When my father passed unexpectedly, I was overwhelmed. Lumina's AI had already verified everything during signup." | Claim approved in 18 hours. Family received full payout within 3 business days. |
+| 2 | **Maria Santos** | $250,000 | "After my diagnosis, my only thought was my children's future. The last thing I needed was insurance paperwork." | Claim processed in 24 hours. Funds secured her kids' college education. |
+| 3 | **James & Priya Okonkwo** | $750,000 | "As small business owners, we needed coverage that understood our situation. Traditional insurers made it complicated." | Family business protected. Payout helped transition ownership smoothly. |
+
+**Card Design:**
+- Placeholder avatar (Lucide User icon or DiceBear avatar)
+- Name + coverage amount badge
+- Quote text (2-3 sentences)
+- Outcome highlight with checkmark icon
 
 ### Testimonials (3 examples, custom quotes)
 - Realistic praise for quick quotes, easy process, peace of mind
@@ -290,11 +388,20 @@ public/
 - Color contrast: Ensure WCAG AA compliance (test with tools)
 
 ### Mobile Responsiveness
-- Hero section: Stack input + button vertically on mobile
+
+| Breakpoint | Behavior |
+|------------|----------|
+| **Mobile** (`<640px`) | Single column layout. Grid stacks to 1 column. Sticky header fixed at top. Full-width cards. |
+| **Tablet** (`640-1024px`) | 2-column grids. Carousel shows partial next card. |
+| **Desktop** (`>1024px`) | Full layout as designed. 3-4 column grids where applicable. |
+
+**Specific Behaviors:**
+- Hero section: ZIP input + button stack vertically on mobile
 - Bento grid: 2 columns on tablet, 1 on mobile
-- Testimonials carousel: Full-width cards on mobile
-- Sticky header: Fixed at top on mobile with simplified UI
+- Testimonials carousel: Full-width snap cards on mobile
+- Sticky header: Fixed position on mobile, contains logo + "Get Started" button
 - Email capture form: Full-width input on mobile
+- Pricing slider: Touch-friendly, larger hit area on mobile
 
 ### Future Scalability
 - Component-based architecture allows easy feature additions
@@ -329,9 +436,29 @@ public/
 
 ---
 
+## Approval Checklist
+
+Before implementation begins, confirm:
+
+- [ ] Design system (colors, typography) approved
+- [ ] Component architecture approved
+- [ ] User flow (ZIP → Loading → Pricing → Email Capture) approved
+- [ ] Content (Leo Chen + 2 stories, testimonials, FAQ) approved
+- [ ] Pricing formula ($20 base + $10 per $100k) approved
+
+---
+
 ## Next Steps
 
-1. Review this plan for any adjustments
-2. Approve component structure and file organization
-3. Begin Phase 1: Foundation & Hero Section
-4. Iterate through remaining phases with user feedback
+**Upon approval, implementation will proceed in this order:**
+
+1. **Phase 1:** Foundation (globals.css, layout.tsx, lib utilities)
+2. **Phase 2:** Core shared components (animated-counter, loading-spinner, email-capture)
+3. **Phase 3:** Landing sections (hero → sticky-header → pricing → content → footer)
+4. **Phase 4:** Assembly in page.tsx + responsive testing + animation polish
+
+**Estimated Total Files:** 19 new/modified files
+
+---
+
+*Ready to implement. Awaiting your approval to proceed.*
