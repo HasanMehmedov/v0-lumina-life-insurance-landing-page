@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { User, CheckCircle, Quote, CheckBadge, Calendar } from "lucide-react";
+import { User, CheckCircle, Quote, BadgeCheck, Calendar } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { SectionWrapper, SectionHeading } from "@/components/shared/section-wrapper";
 import { SUCCESS_STORIES } from "@/lib/constants";
@@ -24,7 +24,7 @@ export function SuccessStories() {
             <Card className="group relative h-full flex flex-col overflow-hidden border border-border hover:border-accent/50 transition-all duration-300 hover:shadow-lg">
               {/* Verified Claim Badge */}
               <div className="absolute top-4 right-4 flex items-center gap-1.5 rounded-lg bg-success/10 px-3 py-1.5 text-xs font-semibold text-success border border-success/20">
-                <CheckBadge className="h-4 w-4" />
+                <BadgeCheck className="h-4 w-4" />
                 <span>Verified Claim</span>
               </div>
 
