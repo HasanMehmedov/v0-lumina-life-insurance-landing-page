@@ -1,17 +1,17 @@
 # Lumina Life Insurance Landing Page - Implementation Kickstart
 
-> **Last Updated:** March 6, 2026  
-> **Status:** Ready for Implementation
+> **Last Updated:** March 9, 2026  
+> **Status:** Phase 1 Complete - Ready for Refinements
 
 ---
 
 ## Project Overview
 
-Frontend-only prototype for a life insurance landing page with a modern, conversion-focused design. The page simulates AI-powered quote generation with interactive pricing calculation and email lead capture.
+Frontend-only prototype for a life insurance landing page with premium progressive disclosure UX. The page simulates AI-powered quote generation with interactive pricing, dynamic content reveal, and email lead capture.
 
-**Primary Goal:** Capture user email addresses via "Save Quote" form after providing dynamic quote estimates based on coverage selection.
+**Primary Goal:** Capture user email addresses via "Save Quote" form after providing dynamic quote estimates based on coverage selection, with progressive disclosure revealing content sections only after ZIP submission.
 
-**Scope:** Strictly front-end prototype. No backend logic. All data simulation happens client-side.
+**Scope:** Strictly front-end prototype. No backend logic. All data simulation and state management happens client-side with Framer Motion transitions.
 
 ---
 
@@ -163,9 +163,74 @@ export const calculateMonthlyPremium = (coverage: number): number => {
 
 ---
 
-## Implementation Phases
+## Phase 1 Refinements (User Feedback)
 
-### Phase 1: Foundation (Est. files: 5)
+### 1. Progressive Disclosure Logic
+**Initial State:** Only show Sticky Header, Hero Section, and Trust Marquee on page load.
+- Pricing Section, How It Works, Success Wall, FAQ remain hidden (opacity-0, not rendered as interactive)
+
+**Trigger:** On ZIP submission
+- Trigger 2-second loading animation
+- After loading completes, reveal remaining sections with Framer Motion `slideUp` animation
+- Auto-scroll user to Pricing Section
+
+**Get Started Button Behavior:**
+- Hidden on initial page load
+- Appears in Sticky Header after first ZIP submission
+- Clicking it scrolls user back to Pricing Section
+
+### 2. Hero Section Enhancements
+- Increase main headline font size by 15% (scale from current `text-5xl` to `text-6xl`)
+- Reduce vertical gap between headline and subheadline (from `gap-6` to `gap-4`)
+- Widen ZIP input field (increase width by ~20%)
+- Add glow effect to "Get My Quote" button (shadow-lg + shadow-accent)
+
+### 3. How It Works Section
+- Add subtle dashed line connecting the three step cards (vertical connector with `border-dashed border-border`)
+- Add hover state: card lifts up (`translate-y-1` → `-translate-y-2`) with soft shadow (`shadow-lg`)
+
+### 4. Success Wall (Merged Section)
+**Replace separate "Success Stories" and "Testimonials" with unified "Success Wall"**
+
+New structure:
+- Hero-size image/avatar placeholder for each story
+- Story title (e.g., "Leo Chen's Story")
+- Coverage amount badge (e.g., "$500k")
+- **NEW: "Verified Claim" badge** with completion date (e.g., ✓ Verified • Claimed Mar 2024)
+- Story narrative (2-3 sentences)
+- Outcome highlight with checkmark
+- Remove star ratings entirely
+
+Layout: 3-column grid on desktop, 1 column on mobile (existing responsive behavior)
+
+### 5. Final CTA Section
+New section between FAQ and Footer:
+- Deep navy background (`bg-primary`)
+- Centered content
+- Headline: "Ready to protect your family's future?"
+- Subheadline: "Join 500k+ families today."
+- "Get Started" button (same as hero CTA)
+- Framed as premium emotional call-to-action
+
+### 6. Footer Refinement
+**Replace "Contact" link with "Support Concierge" section:**
+- Three distinct paths:
+  1. "Chat Now" button with green live dot (animated pulse)
+  2. "Schedule a Call" link for complex policy questions
+  3. "Self-Service Help Center" link
+
+Style as premium service, not generic support desk.
+
+### 7. Pricing Section UI Fixes
+- Replace "Based on ZIP code —" placeholder with actual ZIP variable entered (e.g., "Based on ZIP code 94110")
+- Add **"Quote expires in 24 hours"** countdown timer near the $30/mo price (styled urgency badge)
+- Timer counts down in real-time using Framer Motion
+
+---
+
+## Updated Implementation Phases
+
+### Phase 1: Foundation ✅ COMPLETE
 **Goal:** Set up design system, fonts, and reusable animation utilities.
 
 | Task | File | Notes |
@@ -178,7 +243,7 @@ export const calculateMonthlyPremium = (coverage: number): number => {
 
 ---
 
-### Phase 2: Core Components (Est. files: 4)
+### Phase 2: Core Components ✅ COMPLETE
 **Goal:** Build shared components used across multiple sections.
 
 | Task | File | Notes |
@@ -190,7 +255,7 @@ export const calculateMonthlyPremium = (coverage: number): number => {
 
 ---
 
-### Phase 3: Landing Sections (Est. files: 9)
+### Phase 3: Landing Sections ✅ COMPLETE
 **Goal:** Build all page sections as modular components.
 
 | Order | File | Dependencies |
@@ -207,16 +272,21 @@ export const calculateMonthlyPremium = (coverage: number): number => {
 
 ---
 
-### Phase 4: Assembly & Polish (Est. files: 1)
-**Goal:** Compose page, add micro-interactions, verify responsive behavior.
+### Phase 4: Assembly & Polish ✅ COMPLETE
 
-| Task | File | Notes |
-|------|------|-------|
-| Compose all sections | `app/page.tsx` | Import and arrange all sections |
-| Add scroll-to-pricing | `hero-section.tsx` | scrollIntoView after loading |
-| Verify mobile stacking | All sections | Grid → 1 column on mobile |
-| Sticky header behavior | `sticky-header.tsx` | Fixed on mobile, appears after hero |
-| Final animation polish | All components | Stagger reveals, hover states |
+### Phase 5: Refinements & Progressive Disclosure (Est. files: 8)
+**Goal:** Implement progressive disclosure, enhance visuals, merge sections, add new features.
+
+| Priority | Task | Files | Scope |
+|----------|------|-------|-------|
+| **CRITICAL** | Progressive Disclosure State | `app/page.tsx`, `hero-section.tsx` | Hide/show content sections based on ZIP submission |
+| **CRITICAL** | Get Started Button Logic | `sticky-header.tsx` | Hide initially, appear after ZIP submit, scroll behavior |
+| **HIGH** | Success Wall (Merge + Refactor) | `success-stories.tsx` | Merge testimonials + stories, add Verified Claim badges with dates |
+| **HIGH** | Final CTA Section | `landing/final-cta.tsx` (NEW) | "Ready to protect..." section above footer |
+| **HIGH** | Support Concierge Footer | `landing/footer.tsx` | Replace Contact with 3-path Support Concierge |
+| **MEDIUM** | Hero Section Visuals | `hero-section.tsx` | Increase headline 15%, tighten spacing, widen ZIP input, add button glow |
+| **MEDIUM** | How It Works Enhancement | `how-it-works.tsx` | Add dashed connector line, hover lift + shadow states |
+| **MEDIUM** | Pricing UI Fixes | `pricing-section.tsx` | Show actual ZIP code, add 24h countdown timer near price |
 
 ---
 
@@ -436,29 +506,36 @@ page.tsx
 
 ---
 
-## Approval Checklist
+## Phase 5 Refinement Checklist
 
-Before implementation begins, confirm:
+Before implementing refinements, confirm:
 
-- [ ] Design system (colors, typography) approved
-- [ ] Component architecture approved
-- [ ] User flow (ZIP → Loading → Pricing → Email Capture) approved
-- [ ] Content (Leo Chen + 2 stories, testimonials, FAQ) approved
-- [ ] Pricing formula ($20 base + $10 per $100k) approved
+- [ ] Progressive disclosure UX (hidden initially, revealed after ZIP) approved
+- [ ] Hero section visual enhancements (larger headline, narrower gap, glow effect) approved
+- [ ] How It Works connector line and hover states approved
+- [ ] Success Wall merger (unified stories + testimonials) and Verified Claim badge approved
+- [ ] Final CTA section copy and placement approved
+- [ ] Support Concierge footer redesign approved
+- [ ] Pricing section ZIP display and countdown timer approved
+- [ ] Get Started button show/hide logic approved
 
 ---
 
 ## Next Steps
 
-**Upon approval, implementation will proceed in this order:**
+**Phase 5 implementation will proceed in this order:**
 
-1. **Phase 1:** Foundation (globals.css, layout.tsx, lib utilities)
-2. **Phase 2:** Core shared components (animated-counter, loading-spinner, email-capture)
-3. **Phase 3:** Landing sections (hero → sticky-header → pricing → content → footer)
-4. **Phase 4:** Assembly in page.tsx + responsive testing + animation polish
+1. **State Management** - Add page-level state for ZIP submission and content visibility
+2. **Hero Refinements** - Visual enhancements + Get Started button logic
+3. **Success Wall** - Merge sections, add Verified Claim badges, restructure layout
+4. **How It Works** - Add connector line and hover states
+5. **Pricing Section** - ZIP display variable + countdown timer
+6. **Final CTA** - Build new section
+7. **Footer** - Redesign Support Concierge
+8. **Progressive Disclosure** - Wire up content reveal animation in page.tsx
 
-**Estimated Total Files:** 19 new/modified files
+**Estimated Total Modifications:** 8 files
 
 ---
 
-*Ready to implement. Awaiting your approval to proceed.*
+*Phase 1-4 complete. Ready for Phase 5 refinements upon your approval.*
