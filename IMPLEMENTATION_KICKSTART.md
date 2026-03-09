@@ -226,6 +226,39 @@ Style as premium service, not generic support desk.
 - Add **"Quote expires in 24 hours"** countdown timer near the $30/mo price (styled urgency badge)
 - Timer counts down in real-time using Framer Motion
 
+### 8. Why Lumina? Value Reinforcement Block
+**New section immediately below the Pricing Slider** (within the Pricing Section, before email capture)
+
+**Layout:** 2-column grid on desktop, 1 column on mobile
+
+**Left Column - "Hard Reasons to Buy" Checklist (5 items with icons)**
+1. ✓ A+ Financial Rating (Lucide: Shield)
+2. ✓ AES-256 Data Security (Lucide: Lock)
+3. ✓ 24/7 Premium Support (Lucide: Headphones)
+4. ✓ Claims Verified in Hours (Lucide: Zap)
+5. ✓ No Medical Exam Required (Lucide: Heart)
+
+Each item: checkbox icon + bold text + light supporting detail
+
+**Right Column - "Plan Comparison" Table**
+Responsive table comparing Lumina vs "Legacy Insurers":
+- Rows: Speed, Digital Experience, Support Quality, Transparency, AI-Powered
+- Lumina column: green checkmarks + specific benefits (e.g., "Claims verified in 2 hours")
+- Legacy column: generic or slower features (e.g., "5-7 business days")
+- Use `text-success` for Lumina benefits, `text-muted-foreground` for Legacy
+
+**Design:**
+- Clean white background, no borders between rows (spacious feel)
+- Left column uses `text-balance` for headlines
+- Table uses monospace font for exact timing/metrics
+- Subtle shadow on container (`shadow-sm`) to distinguish from surrounding sections
+- Spacing: `gap-8` between columns, `gap-4` within each section
+
+**CTA Note:**
+- No external links or "Learn More" buttons
+- All information self-contained
+- Drives conversion focus: use pricing section email capture below as singular CTA
+
 ---
 
 ## Updated Implementation Phases
@@ -274,8 +307,8 @@ Style as premium service, not generic support desk.
 
 ### Phase 4: Assembly & Polish ✅ COMPLETE
 
-### Phase 5: Refinements & Progressive Disclosure (Est. files: 8)
-**Goal:** Implement progressive disclosure, enhance visuals, merge sections, add new features.
+### Phase 5: Refinements & Progressive Disclosure (Est. files: 9)
+**Goal:** Implement progressive disclosure, enhance visuals, merge sections, add value reinforcement.
 
 | Priority | Task | Files | Scope |
 |----------|------|-------|-------|
@@ -284,9 +317,10 @@ Style as premium service, not generic support desk.
 | **HIGH** | Success Wall (Merge + Refactor) | `success-stories.tsx` | Merge testimonials + stories, add Verified Claim badges with dates |
 | **HIGH** | Final CTA Section | `landing/final-cta.tsx` (NEW) | "Ready to protect..." section above footer |
 | **HIGH** | Support Concierge Footer | `landing/footer.tsx` | Replace Contact with 3-path Support Concierge |
+| **HIGH** | Why Lumina? Value Block | `landing/why-lumina.tsx` (NEW) | 2-column checklist + comparison table below pricing slider |
 | **MEDIUM** | Hero Section Visuals | `hero-section.tsx` | Increase headline 15%, tighten spacing, widen ZIP input, add button glow |
 | **MEDIUM** | How It Works Enhancement | `how-it-works.tsx` | Add dashed connector line, hover lift + shadow states |
-| **MEDIUM** | Pricing UI Fixes | `pricing-section.tsx` | Show actual ZIP code, add 24h countdown timer near price |
+| **MEDIUM** | Pricing UI & Layout | `pricing-section.tsx` | Show ZIP code, add countdown timer, integrate Why Lumina block |
 
 ---
 
@@ -518,6 +552,7 @@ Before implementing refinements, confirm:
 - [ ] Support Concierge footer redesign approved
 - [ ] Pricing section ZIP display and countdown timer approved
 - [ ] Get Started button show/hide logic approved
+- [ ] Why Lumina? block (hard reasons checklist + comparison table) approved and placement below pricing slider confirmed
 
 ---
 
@@ -529,12 +564,13 @@ Before implementing refinements, confirm:
 2. **Hero Refinements** - Visual enhancements + Get Started button logic
 3. **Success Wall** - Merge sections, add Verified Claim badges, restructure layout
 4. **How It Works** - Add connector line and hover states
-5. **Pricing Section** - ZIP display variable + countdown timer
-6. **Final CTA** - Build new section
-7. **Footer** - Redesign Support Concierge
-8. **Progressive Disclosure** - Wire up content reveal animation in page.tsx
+5. **Why Lumina? Block** - Build new value reinforcement section with checklist + comparison table
+6. **Pricing Section** - Integrate Why Lumina block, add ZIP display variable + countdown timer
+7. **Final CTA** - Build new section
+8. **Footer** - Redesign Support Concierge
+9. **Progressive Disclosure** - Wire up content reveal animation in page.tsx
 
-**Estimated Total Modifications:** 8 files
+**Estimated Total Modifications:** 9 files
 
 ---
 
