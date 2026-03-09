@@ -18,6 +18,7 @@ export const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
   function HeroSection({ onQuoteRequest }, ref) {
     const [zipCode, setZipCode] = useState("");
     const [isLoading, setIsLoading] = useState(false);
+    const [loadingStatus, setLoadingStatus] = useState("");
     const [error, setError] = useState("");
 
     const validateZip = (zip: string) => {
@@ -38,12 +39,26 @@ export const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
         return;
       }
 
-      // Start loading animation (2 seconds as specified)
+      // Start loading animation with cycling status text (2 seconds total)
       setIsLoading(true);
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-      setIsLoading(false);
+      setLoadingStatus("Searching local records...");
+      
+      // Cycle status text every 1 second
+      const statusInterval = setInterval(() => {
+        setLoadingStatus((prev) =>
+          prev === "Searching local records..."
+            ? "Calculating actuarial risk..."
+            : "Searching local records..."
+        );
+      }, 1000);
 
-      // Trigger scroll to pricing section
+      // Wait 2 seconds then stop loading
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      clearInterval(statusInterval);
+      setIsLoading(false);
+      setLoadingStatus("");
+
+      // Trigger content reveal and smooth scroll
       onQuoteRequest(zipCode);
     };
 
@@ -69,9 +84,18 @@ export const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="flex flex-col items-center justify-center min-h-[400px]"
+                className="flex flex-col items-center justify-center min-h-[400px] gap-4"
               >
                 <LoadingSpinner variant="light" />
+                <motion.p
+                  key={loadingStatus}
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  className="text-sm text-primary-foreground/70"
+                >
+                  {loadingStatus}
+                </motion.p>
               </motion.div>
             ) : (
               <motion.div
@@ -89,10 +113,10 @@ export const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                   </span>
                 </motion.div>
 
-                {/* Headline - 15% larger */}
+                {/* Headline */}
                 <motion.h1
                   variants={fadeInUp}
-                  className="mx-auto max-w-5xl text-5xl font-bold tracking-tight text-primary-foreground sm:text-6xl md:text-8xl lg:text-9xl text-balance leading-none"
+                  className="mx-auto max-w-5xl text-5xl font-bold tracking-tighter text-primary-foreground sm:text-5xl md:text-6xl lg:text-6xl text-balance leading-tight"
                 >
                   {HERO_CONTENT.headline}
                 </motion.h1>

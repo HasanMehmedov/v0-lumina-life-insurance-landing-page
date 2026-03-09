@@ -22,10 +22,35 @@ export default function LuminaLandingPage() {
   const handleQuoteRequest = (zip: string) => {
     setZipCode(zip);
     setIsQuoteRequested(true);
-    // Smooth scroll to pricing section after content reveals
+    
+    // Smooth scroll to pricing section with custom easing (1.5s duration)
     setTimeout(() => {
-      pricingRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 500);
+      const targetElement = pricingRef.current;
+      if (!targetElement) return;
+
+      const startPosition = window.scrollY;
+      const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY;
+      const distance = targetPosition - startPosition;
+      const duration = 1500; // 1.5 seconds
+      const startTime = performance.now();
+
+      // Ease-out quintic curve: t => 1 - (1 - t)^5
+      const easeOutQuintic = (t: number) => 1 - Math.pow(1 - t, 5);
+
+      const animateScroll = (currentTime: number) => {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeProgress = easeOutQuintic(progress);
+        
+        window.scrollTo(0, startPosition + distance * easeProgress);
+
+        if (progress < 1) {
+          requestAnimationFrame(animateScroll);
+        }
+      };
+
+      requestAnimationFrame(animateScroll);
+    }, 2000); // Wait for 2s loading state to complete
   };
 
   const scrollToPricing = () => {
