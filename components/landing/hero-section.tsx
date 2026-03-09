@@ -89,27 +89,27 @@ export const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                   </span>
                 </motion.div>
 
-                {/* Headline */}
+                {/* Headline - 15% larger */}
                 <motion.h1
                   variants={fadeInUp}
-                  className="mx-auto max-w-4xl text-4xl font-bold tracking-tight text-primary-foreground sm:text-5xl md:text-7xl lg:text-8xl text-balance"
+                  className="mx-auto max-w-5xl text-5xl font-bold tracking-tight text-primary-foreground sm:text-6xl md:text-8xl lg:text-9xl text-balance leading-none"
                 >
                   {HERO_CONTENT.headline}
                 </motion.h1>
 
-                {/* Subheadline */}
+                {/* Subheadline - tighter spacing */}
                 <motion.p
                   variants={fadeInUp}
-                  className="mx-auto mt-3 max-w-2xl text-lg text-primary-foreground/80 sm:text-xl text-pretty"
+                  className="mx-auto mt-4 max-w-2xl text-lg text-primary-foreground/80 sm:text-xl text-pretty"
                 >
                   {HERO_CONTENT.subheadline}
                 </motion.p>
 
-                {/* CTA Form */}
+                {/* CTA Form - wider input */}
                 <motion.form
                   variants={fadeInUp}
                   onSubmit={handleSubmit}
-                  className="mx-auto mt-10 max-w-lg"
+                  className="mx-auto mt-10 max-w-xl"
                 >
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <div className="relative flex-1">
@@ -127,12 +127,12 @@ export const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                         )}
                       />
                     </div>
-                    <div className="relative">
-                      <div className="absolute inset-0 rounded-xl bg-accent blur-lg opacity-50 animate-pulse" />
+                    <div className="relative group">
+                      <div className="absolute -inset-1 rounded-xl bg-accent blur-xl opacity-60 group-hover:opacity-80 transition-opacity" />
                       <Button
                         type="submit"
                         size="lg"
-                        className="relative h-14 rounded-xl bg-accent text-accent-foreground hover:bg-accent/90 text-lg font-semibold px-8 gap-2 shadow-xl"
+                        className="relative h-14 rounded-xl bg-accent text-accent-foreground hover:bg-accent/90 text-lg font-semibold px-8 gap-2 shadow-2xl shadow-accent/30"
                       >
                         {HERO_CONTENT.ctaText}
                         <ArrowRight className="h-5 w-5" />

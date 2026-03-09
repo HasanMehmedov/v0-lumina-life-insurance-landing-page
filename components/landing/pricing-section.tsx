@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { AnimatedPrice } from "@/components/shared/animated-counter";
 import { EmailCaptureForm } from "@/components/shared/email-capture-form";
 import { SectionWrapper, SectionHeading } from "@/components/shared/section-wrapper";
+import { WhyLumina } from "@/components/landing/why-lumina";
 import {
   PRICING_CONFIG,
   calculateMonthlyPremium,
@@ -173,6 +174,9 @@ export const PricingSection = forwardRef<HTMLDivElement, PricingSectionProps>(
             </Card>
           </motion.div>
         </div>
+
+        {/* Why Lumina - Value Reinforcement Block */}
+        <WhyLumina />
       </SectionWrapper>
     );
   }

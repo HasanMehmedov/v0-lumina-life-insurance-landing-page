@@ -188,6 +188,63 @@ export const SUPPORT_CONCIERGE = {
   },
 } as const;
 
+// Why Lumina - Value Reinforcement
+export const WHY_LUMINA_REASONS = [
+  {
+    icon: "Shield",
+    title: "A+ Financial Rating",
+    description: "Backed by Global Re with 100+ years of stability",
+  },
+  {
+    icon: "Lock",
+    title: "AES-256 Data Security",
+    description: "Bank-level encryption for all your information",
+  },
+  {
+    icon: "Headphones",
+    title: "24/7 Premium Support",
+    description: "Real humans available around the clock",
+  },
+  {
+    icon: "Zap",
+    title: "Claims Verified in Hours",
+    description: "Not days or weeks—hours",
+  },
+  {
+    icon: "Heart",
+    title: "No Medical Exam Required",
+    description: "For most coverage up to $500K",
+  },
+] as const;
+
+export const PLAN_COMPARISON = [
+  {
+    feature: "Quote Speed",
+    lumina: "Instant (under 60 seconds)",
+    legacy: "Days to weeks",
+  },
+  {
+    feature: "Claims Processing",
+    lumina: "Under 48 hours",
+    legacy: "5-7 business days",
+  },
+  {
+    feature: "Digital Experience",
+    lumina: "100% online, mobile-friendly",
+    legacy: "Paper forms, in-person meetings",
+  },
+  {
+    feature: "Price Transparency",
+    lumina: "Real-time, no hidden fees",
+    legacy: "Requires agent consultation",
+  },
+  {
+    feature: "AI-Powered Analysis",
+    lumina: "Personalized risk assessment",
+    legacy: "Generic underwriting",
+  },
+] as const;
+
 // Final CTA Section
 export const FINAL_CTA = {
   headline: "Ready to protect your family's future?",
