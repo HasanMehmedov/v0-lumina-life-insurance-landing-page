@@ -153,13 +153,13 @@ export const FOOTER_LINKS = {
     { label: "About Us", href: "#" },
     { label: "Careers", href: "#" },
     { label: "Press", href: "#" },
-    { label: "Contact", href: "#" },
+    { label: "Blog", href: "#" },
   ],
   resources: [
     { label: "Help Center", href: "#" },
-    { label: "Blog", href: "#" },
     { label: "Coverage Calculator", href: "#" },
-    { label: "FAQs", href: "#" },
+    { label: "Claim Status", href: "#" },
+    { label: "Policy Dashboard", href: "#" },
   ],
   legal: [
     { label: "Privacy Policy", href: "#" },
@@ -167,6 +167,32 @@ export const FOOTER_LINKS = {
     { label: "Licenses", href: "#" },
     { label: "Disclosures", href: "#" },
   ],
+} as const;
+
+// Support Concierge Options
+export const SUPPORT_CONCIERGE = {
+  chat: {
+    label: "Chat Now",
+    description: "Instant answers, real support specialists",
+    icon: "MessageCircle",
+  },
+  call: {
+    label: "Schedule a Call",
+    description: "Complex questions? Our experts are ready",
+    icon: "Phone",
+  },
+  help: {
+    label: "Self-Service Help Center",
+    description: "Browse FAQs, guides, and resources",
+    icon: "HelpCircle",
+  },
+} as const;
+
+// Final CTA Section
+export const FINAL_CTA = {
+  headline: "Ready to protect your family's future?",
+  subheadline: "Join 500k+ families already covered by Lumina.",
+  ctaText: "Get Started Today",
 } as const;
 
 export const COMPLIANCE_TEXT = `Lumina Insurance Services is a licensed insurance agency. All policies are underwritten by Global Re and affiliated carriers. Coverage availability and pricing vary by state. This is a solicitation for insurance. © ${new Date().getFullYear()} Lumina Insurance Services. All rights reserved.`;

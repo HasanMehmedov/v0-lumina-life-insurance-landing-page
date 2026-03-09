@@ -92,7 +92,7 @@ export const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                 {/* Headline */}
                 <motion.h1
                   variants={fadeInUp}
-                  className="mx-auto max-w-4xl text-4xl font-bold tracking-tight text-primary-foreground sm:text-5xl md:text-6xl lg:text-7xl text-balance"
+                  className="mx-auto max-w-4xl text-4xl font-bold tracking-tight text-primary-foreground sm:text-5xl md:text-7xl lg:text-8xl text-balance"
                 >
                   {HERO_CONTENT.headline}
                 </motion.h1>
@@ -100,7 +100,7 @@ export const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                 {/* Subheadline */}
                 <motion.p
                   variants={fadeInUp}
-                  className="mx-auto mt-6 max-w-2xl text-lg text-primary-foreground/80 sm:text-xl text-pretty"
+                  className="mx-auto mt-3 max-w-2xl text-lg text-primary-foreground/80 sm:text-xl text-pretty"
                 >
                   {HERO_CONTENT.subheadline}
                 </motion.p>
@@ -109,7 +109,7 @@ export const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                 <motion.form
                   variants={fadeInUp}
                   onSubmit={handleSubmit}
-                  className="mx-auto mt-10 max-w-md"
+                  className="mx-auto mt-10 max-w-lg"
                 >
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <div className="relative flex-1">
@@ -127,14 +127,17 @@ export const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                         )}
                       />
                     </div>
-                    <Button
-                      type="submit"
-                      size="lg"
-                      className="h-14 rounded-xl bg-accent text-accent-foreground hover:bg-accent/90 text-lg font-semibold px-8 gap-2"
-                    >
-                      {HERO_CONTENT.ctaText}
-                      <ArrowRight className="h-5 w-5" />
-                    </Button>
+                    <div className="relative">
+                      <div className="absolute inset-0 rounded-xl bg-accent blur-lg opacity-50 animate-pulse" />
+                      <Button
+                        type="submit"
+                        size="lg"
+                        className="relative h-14 rounded-xl bg-accent text-accent-foreground hover:bg-accent/90 text-lg font-semibold px-8 gap-2 shadow-xl"
+                      >
+                        {HERO_CONTENT.ctaText}
+                        <ArrowRight className="h-5 w-5" />
+                      </Button>
+                    </div>
                   </div>
                   <AnimatePresence>
                     {error && (

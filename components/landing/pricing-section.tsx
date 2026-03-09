@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, forwardRef } from "react";
+import { useState, forwardRef, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Shield, Check } from "lucide-react";
+import { Shield, Check, Clock } from "lucide-react";
 import { Slider } from "@/components/ui/slider";
 import { Card } from "@/components/ui/card";
 import { AnimatedPrice } from "@/components/shared/animated-counter";
@@ -31,7 +31,17 @@ interface PricingSectionProps {
 export const PricingSection = forwardRef<HTMLDivElement, PricingSectionProps>(
   function PricingSection({ zipCode }, ref) {
     const [coverage, setCoverage] = useState(PRICING_CONFIG.DEFAULT_COVERAGE);
+    const [timeLeft, setTimeLeft] = useState(24);
     const monthlyPrice = calculateMonthlyPremium(coverage);
+
+    // Countdown timer effect
+    useEffect(() => {
+      const interval = setInterval(() => {
+        setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
+      }, 3600000); // Update every hour in production (here it's just for demo)
+      
+      return () => clearInterval(interval);
+    }, []);
 
     return (
       <SectionWrapper
@@ -68,6 +78,12 @@ export const PricingSection = forwardRef<HTMLDivElement, PricingSectionProps>(
                 <p className="mt-2 text-sm text-muted-foreground">
                   for {getCoverageLabel(coverage)} coverage
                 </p>
+                
+                {/* Countdown Timer */}
+                <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-destructive/10 px-3 py-1.5 text-sm text-destructive">
+                  <Clock className="h-4 w-4" />
+                  <span className="font-semibold">Quote expires in {timeLeft}h</span>
+                </div>
               </div>
 
               {/* Coverage Slider */}
